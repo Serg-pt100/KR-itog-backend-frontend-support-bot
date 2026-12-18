@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+SQLAlchemy
+aiosqlite
+alembic
+pydantic
+PyJWT
+pwdlib
+argon2-cffi
+python-multipart
+aiofiles
+pytest
+pytest-asyncio
+httpx
+greenlet

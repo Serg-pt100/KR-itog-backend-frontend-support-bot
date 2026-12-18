@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Учебный чат-бот поддержки</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="app-wrapper">
+    <section id="auth-section" class="card auth-card">
+      <header class="card-header">
+        <div class="bot-badge">AI</div>
+        <div>
+          <h1>Учебный чат-бот</h1>
+          <p class="subtitle">Войдите или зарегистрируйтесь, чтобы начать диалог</p>
+        </div>
+      </header>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="login">Вход</button>
+        <button type="button" class="tab-btn" data-tab="register">Регистрация</button>
+      </div>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="username">Логин</label>
+          <input type="text" id="username" name="username" placeholder="Введите логин" required minlength="2" />
+        </div>
+        <div class="form-group" id="fullname-group" hidden>
+          <label for="full-name">Имя (необязательно)</label>
+          <input type="text" id="full-name" name="full_name" placeholder="Иван Иванов" />
+        </div>
+        <div class="form-group">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" name="password" placeholder="Минимум 4 символа" required minlength="4" />
+        </div>
+        <p id="auth-error" class="error-banner" role="alert" hidden></p>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary">Войти</button>
+      </form>
+    </section>
+
+    <section id="chat-section" class="card chat-card" hidden>
+      <header class="chat-header">
+        <div class="chat-title-group">
+          <div class="bot-badge online">AI</div>
+          <div>
+            <h2>Чат-бот поддержки</h2>
+            <span class="status-text" id="user-badge">Онлайн • Темы: Python, Java, C++, Rust</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="clear-chat-btn" class="btn btn-secondary" title="Очистить диалог и начать новую сессию">
+            Очистить чат
+          </button>
+          <button type="button" id="logout-btn" class="btn btn-ghost" title="Выйти из аккаунта">
+            Выйти
+          </button>
+        </div>
+      </header>
+
+      <div class="quick-prompts">
+        <button type="button" class="chip" data-prompt="Что такое Python?">Что такое Python?</button>
+        <button type="button" class="chip" data-prompt="Что такое Java?">Что такое Java?</button>
+        <button type="button" class="chip" data-prompt="Что такое C++?">Что такое C++?</button>
+        <button type="button" class="chip" data-prompt="Что такое Rust?">Что такое Rust?</button>
+      </div>
+      <div id="chat-window" class="chat-window" aria-live="polite"></div>
+      <div id="typing-indicator" class="typing-indicator" hidden>
+        <span class="typing-dots"><span></span><span></span><span></span></span>
+        <span>Бот печатает...</span>
+      </div>
+
+      <p id="chat-error" class="error-banner chat-error" role="alert" hidden></p>
+
+      <form id="message-form" class="chat-input-area" novalidate>
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Задайте вопрос (например: Что такое Python?)..."
+          autocomplete="off"
+          maxlength="2000"
+        />
+        <button type="submit" id="send-btn" class="btn btn-primary">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
